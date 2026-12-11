@@ -19,16 +19,29 @@ export const TON_CATEGORIE: Record<string, string> = {
 
 /** Visuel de l'article, ou une « page » illustrée du sceau quand il n'y a pas d'image. */
 export function VisuelArticle({ actu, sizes, priority = false }: { actu: Actualite; sizes: string; priority?: boolean }) {
+  // L'image est affichée en entier (affiches, flyers en portrait…) ; le vide
+  // autour est comblé par la même image, floutée, en fond.
   return actu.image ? (
-    <Image
-      src={actu.image}
-      alt=""
-      fill
-      sizes={sizes}
-      priority={priority}
-      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-      unoptimized
-    />
+    <div className="absolute inset-0 overflow-hidden bg-lavande">
+      <Image
+        src={actu.image}
+        alt=""
+        fill
+        sizes={sizes}
+        aria-hidden
+        className="scale-110 object-cover opacity-70 blur-2xl"
+        unoptimized
+      />
+      <Image
+        src={actu.image}
+        alt=""
+        fill
+        sizes={sizes}
+        priority={priority}
+        className="object-contain drop-shadow-[0_12px_24px_rgba(46,53,85,0.25)] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        unoptimized
+      />
+    </div>
   ) : (
     <div className="absolute inset-0 overflow-hidden bg-lavande">
       <Sceau plein className="absolute -right-10 -bottom-12 size-64 text-white transition-transform duration-700 group-hover:rotate-12" />
